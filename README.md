@@ -38,6 +38,8 @@ Infeasible configurations are penalized (soft penalty): objective = F1_CV - 0.5 
 
 **Latency threshold:** fixed at 5 ms before any optimization, based on the baseline median (about 4.2 ms). It is not changed after seeing Optuna results.
 
+![Pipeline](figures/pipeline.png)
+
 ## 3. Dataset
 
 - Breast Cancer Wisconsin (Diagnostic), loaded via `sklearn.datasets.load_breast_cancer`
@@ -114,6 +116,17 @@ python src/baseline.py
 Python version: 3.12.6. Seed: 42. Baseline output: `results/baseline.csv`.
 
 ## 7. Repository Structure
+
+```text
+README.md
+requirements.txt
+src/        common.py, baseline.py, search.py, plot_convergence.py,
+            summarize.py, pareto.py, sensitivity.py, final_eval.py
+results/    CSV/JSON logs (trials per seed, summaries, Pareto front, final test)
+figures/    convergence, F1 vs latency, Pareto front, pipeline diagram
+report/     final report (DOCX and PDF)
+data/       data notes (dataset is loaded from scikit-learn)
+```
 ## 8. Limitations
 
 - Latency is noisy and machine-dependent; the constraint uses the median, so p95 can exceed the limit (the default model has p95 7.10 ms on the test run).
@@ -126,6 +139,7 @@ Python version: 3.12.6. Seed: 42. Baseline output: `results/baseline.csv`.
 ## 9. AI assistance
 
 AI tools (Claude) were used to help plan the project and draft code and documentation. All formulations, code and results are checked and understood by the author.
+
 
 
 
